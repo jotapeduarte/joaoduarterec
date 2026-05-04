@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engrenagem Subindo a Gangorra</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        /* Prancha da Gangorra */
+        .gangorra {
+            position: relative;
+            width: 600px;
+            height: 6px;
+            background-color: #fff;
+            /* Movimento linear constante */
+            animation: inclinaGangorra 3s linear infinite;
+            transform-origin: center;
+        }
+
+        /* Hexágono Engrenagem (Totalmente Branco) */
+        .hexagono {
+            position: absolute;
+            width: 60px;
+            height: 69px;
+            background-color: #fff;
+            
+            /* Forma do Hexágono */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            
+            left: 50%;
+            bottom: 6px; 
+            margin-left: -30px;
+            
+            /* Animação sincronizada para SUBIR com a ponta */
+            animation: sobeComPonta 3s linear infinite;
+            transform-origin: center;
+        }
+
+        /* Animação da Gangorra */
+        @keyframes inclinaGangorra {
+            0%   { transform: rotate(0deg); }
+            25%  { transform: rotate(-15deg); } /* Ponta DIREITA sobe */
+            50%  { transform: rotate(0deg); }
+            75%  { transform: rotate(15deg); }  /* Ponta ESQUERDA sobe */
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Animação do Hexágono sincronizada com a subida */
+        @keyframes sobeComPonta {
+            0% { 
+                transform: translateX(0) rotate(0deg); 
+            }
+            25% { 
+                /* Move para a DIREITA (ponta alta) e gira */
+                transform: translateX(270px) rotate(720deg); 
+            }
+            50% { 
+                transform: translateX(0) rotate(0deg); 
+            }
+            75% { 
+                /* Move para a ESQUERDA (ponta alta) e gira */
+                transform: translateX(-270px) rotate(-720deg); 
+            }
+            100% { 
+                transform: translateX(0) rotate(0deg); 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gangorra">
+        <div class="hexagono"></div>
+    </div>
+
+</body>
+</html>
